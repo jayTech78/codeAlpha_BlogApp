@@ -1,0 +1,10 @@
+a{
+    text-decoration: none;
+    cursor: pointer;
+    margin:20px;
+    list-style: none;
+}
+.sideNav{
+    display: flex;
+    align-items: center;
+}

@@ -1,16 +1,26 @@
 const userModel = require('../models/user.model')
 const jwt = require('jsonwebtoken')
+const cloudinary = require("cloudinary").v2;
+cloudinary.config({
+  cloud_name: process.env.CLOUD_NAME,
+  api_key: process.env.API_KEY,
+  api_secret: process.env.API_SECRET,
+});
 
 const signUp = async (req, res) => {
     try {
-        const { fullName, email, password } = req.body
-        if (!fullName && !email && !password && !role) {
-            res.send({ status: false, message: 'Empty Inputs' })
+        // console.log('got here')
+        const { userName, email, password, bio } = req.body
+        if (!userName && !email && !password && !bio && !req.file) {
+            res.send({ status: false, message: 'All inputs are required' })
         }
+        const uploadImage = await cloudinary.uploader.upload(req.file.path)
         const userObj = {
-            fullName,
+            userName,
             email,
-            password
+            password,
+            bio,
+            profilePic: uploadImage.secure_url
         }
         const form = new userModel(userObj)
         await form.save()
@@ -21,6 +31,7 @@ const signUp = async (req, res) => {
     }
 }
 const signIn = async (req, res) => {
+    
     let { email, password } = req.body
     userModel.findOne({email}).then((user) => {
         if (!user) {
@@ -33,7 +44,7 @@ const signIn = async (req, res) => {
                     res.send({ status: false, message: "Invalid Password" })
                 }
                 else {
-                    console.log(user)
+                    // console.log(user)
                     let token = jwt.sign({ email }, secret, { expiresIn: "1H" });
                     res.send({
                         status: true,

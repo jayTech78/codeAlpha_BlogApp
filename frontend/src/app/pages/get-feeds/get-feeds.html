@@ -1,0 +1,33 @@
+<h2 class="title">Feeds</h2>
+<h2>Showing</h2> 
+<div *ngIf="displayMessage" class="toast {{ messageType }}">
+  {{ displayMessage }}
+</div>
+
+<div class="feeds">
+  <div class="blog" *ngFor="let feed of feeds">
+
+    <p class="content">{{ feed.content }}</p>
+
+    <div class="likeUnlikeComment">
+      <button *ngIf="!feed.likes.includes(userId)" (click)="like(feed)">
+        👍 Like {{ feed.likes.length }}
+      </button>
+
+      <button *ngIf="feed.likes.includes(userId)" (click)="unlike(feed)">
+        💔 Unlike {{ feed.likes.length }}
+      </button>
+    </div>
+
+    <input #c placeholder="Write a comment..." />
+
+    <button (click)="comment(feed, c.value); c.value = ''">
+      💬 Comment {{ feed.comments.length }}
+    </button>
+
+    <div *ngFor="let cm of feed.comments">
+      <small>{{ cm.text }}</small>
+    </div>
+
+  </div>
+</div>

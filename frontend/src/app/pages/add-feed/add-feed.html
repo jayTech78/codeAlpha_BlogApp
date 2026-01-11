@@ -1,0 +1,17 @@
+<div class="body">
+  <div class="subBody">
+    <app-side-nav class="sideNav"></app-side-nav>
+    <div>
+      <h2 style="text-align: center; font-size: 2rem; padding: 20px">Add Post</h2>
+      <form #myForm="ngForm" (ngSubmit)="addFeed(myForm)">
+        <div class="postForm">
+          <input name="feedContent" placeholder="Post a Feed" [(ngModel)]="feedContent" />
+        </div>
+
+        <div class="button">
+          <button type="submit">Add Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

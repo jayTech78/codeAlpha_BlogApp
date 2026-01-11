@@ -1,0 +1,147 @@
+<div class="body">
+  <div class="subBody">
+    <div class="form">
+      <h2 class="text-center text-dark p-3">Sign Up</h2>
+      <div class="formBody">
+        <form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)" novalidate>
+          <!-- Full Name -->
+          <div class="mb-3">
+            <label class="">User Name</label><br />
+            <input
+              type="text"
+              [(ngModel)]="userName"
+              name="userName"
+              #fname="ngModel"
+              minlength="6"
+              class="form-control my-2"
+              placeholder="Enter User Name"
+              [class.is-valid]="fname.valid && fname.dirty"
+              [class.is-invalid]="fname.invalid && fname.dirty"
+              required
+            />
+            <div *ngIf="fname.invalid && fname.dirty">
+              <small class="text-danger" *ngIf="fname.errors?.['minlength']">
+                Full Name length must be greater than 8
+              </small>
+              <small class="text-danger" *ngIf="fname.errors?.['required']">
+                This field is required
+              </small>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="text-dark">Email</label><br/>
+            <input
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              #eMail="ngModel"
+              minlength="6"
+              class="form-control my-2"
+              placeholder="Enter Email"
+              [class.is-valid]="eMail.valid && eMail.dirty"
+              [class.is-invalid]="eMail.invalid && eMail.dirty"
+              required
+              email
+            />
+            <div *ngIf="eMail.invalid && eMail.dirty">
+              <small class="text-danger" *ngIf="eMail.errors?.['minlength']">
+                Email length must be greater than 6
+              </small>
+              <small class="text-danger" *ngIf="eMail.errors?.['required']">
+                This field is required
+              </small>
+              <small class="text-danger" *ngIf="eMail.errors?.['email']">
+                This is not a valid email format
+              </small>
+            </div>
+          </div>
+
+          <!-- Bio -->
+           <div class="mb-3">
+            <label class="text-dark">Bio</label><br/>
+            <textarea
+              type="text"
+              [(ngModel)]="biography"
+              name="bio"
+              #bio="ngModel"
+              minlength="6"
+              class="form-control my-2"
+              placeholder="Enter Bio"
+              [class.is-valid]="bio.valid && bio.dirty"
+              [class.is-invalid]="bio.invalid && bio.dirty"
+              required
+              bio
+            >
+            </textarea>
+            <div *ngIf="bio.invalid && bio.dirty">
+              <small class="text-danger" *ngIf="eMail.errors?.['minlength']">
+                Bio length must be greater than 6
+              </small>
+              <small class="text-danger" *ngIf="eMail.errors?.['required']">
+                This field is required
+              </small>
+              <small class="text-danger" *ngIf="eMail.errors?.['email']">
+                This is not a valid email format
+              </small>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="text-dark">Password</label>
+            <input
+              type="password"
+              [(ngModel)]="passWord"
+              name="password"
+              #password="ngModel"
+              minlength="8"
+              class="form-control my-2"
+              placeholder="Enter Password"
+              [class.is-valid]="password.valid && password.dirty"
+              [class.is-invalid]="password.invalid && password.dirty"
+              required
+            />
+            <div *ngIf="password.invalid && password.dirty">
+              <small class="text-danger" *ngIf="password.errors?.['minlength']">
+                Password length must be greater than 8
+              </small>
+              <small class="text-danger" *ngIf="password.errors?.['required']">
+                This field is required
+              </small>
+            </div>
+          </div>
+
+          <!-- Profile Picture -->
+          <div class="mb-3">
+            <label class="label">Profile Picture</label>
+            <input
+            class="file"
+              type="file"
+              (change)="onFileSelected($event)"
+              #fileInput="ngModel"
+              name="profilePicture"
+              ngModel
+              required
+            />
+            <div *ngIf="fileInput.invalid && fileInput.dirty">
+              <small class="text-danger" *ngIf="fileInput.errors?.['required']">
+                Profile picture is required
+              </small>
+            </div>
+          </div>
+          <div class="button">
+              <button
+                type="submit"
+                class="btn btn-outline-dark form-control"
+                [disabled]="myForm.invalid"
+              >
+                Submit
+              </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
